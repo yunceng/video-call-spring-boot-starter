@@ -14,6 +14,6 @@
    
 
 ## 使用
-1、在项目中引用video-call-spring-boot-starter
-2、在项目启动类上添加@EnableVideoCall
-3、使用resources/migration/V1.0.0__init_video_call_tables.sql进行初始化
+1. 在项目中引用video-call-spring-boot-starter
+2. 在项目启动类上添加@EnableVideoCall
+3. 使用resources/migration/V1.0.0__init_video_call_tables.sql进行初始化
