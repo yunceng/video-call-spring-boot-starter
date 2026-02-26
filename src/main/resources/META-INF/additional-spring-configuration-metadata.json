@@ -1,0 +1,52 @@
+{
+  "properties": [{
+    "name": "video.call.enabled",
+    "type": "java.lang.Boolean",
+    "description": "是否启用视频通话功能",
+    "defaultValue": true
+  }, {
+    "name": "video.call.websocket.enabled",
+    "type": "java.lang.Boolean",
+    "description": "是否启用WebSocket",
+    "defaultValue": true
+  }, {
+    "name": "video.call.websocket.endpoint",
+    "type": "java.lang.String",
+    "description": "WebSocket端点路径",
+    "defaultValue": "/ws/video-call"
+  }, {
+    "name": "video.call.ice.servers",
+    "type": "java.util.List<com.qiyun.videocall.properties.VideoCallProperties$IceServer$Server>",
+    "description": "ICE服务器配置列表"
+  }, {
+    "name": "video.call.call.timeout-seconds",
+    "type": "java.lang.Integer",
+    "description": "呼叫超时时间（秒）",
+    "defaultValue": 30
+  }, {
+    "name": "video.call.call.max-duration-seconds",
+    "type": "java.lang.Integer",
+    "description": "最大通话时长（秒）",
+    "defaultValue": 3600
+  }, {
+    "name": "video.call.cors.enabled",
+    "type": "java.lang.Boolean",
+    "description": "是否启用CORS",
+    "defaultValue": true
+  }, {
+    "name": "video.call.cors.allowed-origins",
+    "type": "java.lang.String[]",
+    "description": "允许的源",
+    "defaultValue": ["*"]
+  }],
+  "hints": [{
+    "name": "video.call.ice.servers",
+    "values": [{
+      "value": "{urls: ['stun:stun.l.google.com:19302']}",
+      "description": "Google STUN服务器"
+    }, {
+      "value": "{urls: ['turn:turn.example.com:3478'], username: 'user', credential: 'password'}",
+      "description": "自定义TURN服务器"
+    }]
+  }]
+}
