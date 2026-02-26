@@ -10,8 +10,20 @@ import lombok.Getter;
  */
 @Getter
 public enum CallType {
+
+    /**
+     * 视频通话
+     */
     VIDEO("视频通话"),
+
+    /**
+     * 语音通话
+     */
     VOICE("语音通话"),
+
+    /**
+     * 屏幕共享
+     */
     SCREEN_SHARE("屏幕共享");
 
     private final String description;

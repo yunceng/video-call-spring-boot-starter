@@ -125,7 +125,8 @@ public class CallController {
     public CallSession getCurrentCall() {
         // 这里需要从安全上下文获取当前用户ID
         // 在实际项目中，您需要实现用户身份认证
-        String userId = "currentUserId"; // 从安全上下文获取
+        // 从安全上下文获取
+        String userId = "currentUserId";
         CallSession currentCall = videoCallService.getCurrentCall(userId);
         return currentCall;
     }
@@ -141,7 +142,8 @@ public class CallController {
             @RequestParam(defaultValue = "20") int limit
     ) {
         // 这里需要从安全上下文获取当前用户ID
-        String userId = "currentUserId"; // 从安全上下文获取
+        // 从安全上下文获取
+        String userId = "currentUserId";
         List<CallSession> history = videoCallService.getUserCallHistory(userId, limit);
         return history;
     }

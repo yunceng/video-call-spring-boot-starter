@@ -10,14 +10,44 @@ import lombok.Getter;
  */
 @Getter
 public enum CallStatus {
+    /**
+     * 已发起
+     */
     INITIATED("已发起"),
+
+    /**
+     * 已接收
+     */
     ACCEPTED("已接收"),
+
+    /**
+     * 已拒绝
+     */
     REJECTED("已拒绝"),
+
+    /**
+     * 响铃中
+     */
     RINGING("响铃中"),
+
+    /**
+     * 已接听
+     */
     ANSWERED("已接听"),
 
+    /**
+     * 已取消
+     */
     CANCELLED("已取消"),
+
+    /**
+     * 未接听
+     */
     NO_ANSWER("未接听"),
+
+    /**
+     * 已结束
+     */
     ENDED("已结束");
 
     private final String description;

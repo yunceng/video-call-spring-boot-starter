@@ -117,7 +117,7 @@ public class VideoCallAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public UserTopicManagerService userTopicManagerService() {
-        return new DefaultUserTopicManagerService();
+        return new DefaultUserTopicManagerServiceImpl();
     }
 
     /**
@@ -176,7 +176,7 @@ public class VideoCallAutoConfiguration {
     /**
      * 默认用户话题管理服务实现
      */
-    private static class DefaultUserTopicManagerService implements UserTopicManagerService {
+    private static class DefaultUserTopicManagerServiceImpl implements UserTopicManagerService {
 
         /**
          * 订阅关系

@@ -268,6 +268,7 @@ public class CallSessionServiceImpl implements CallSessionService {
      */
     @Scheduled(fixedDelay = 30000) // 每30执行一次
     @Transactional
+    @Override
     public void cleanupExpiredSessions() {
         try {
             // 清理5分钟前的未完成会话

@@ -50,7 +50,7 @@ public class UserPresenceServiceImpl implements UserPresenceService {
     private final Map<String, LocalDateTime> userActivityCache = new ConcurrentHashMap<>();
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void updateUserStatus(String userId, UserStatus status, String callId) {
         if(StringUtils.isBlank(userId)){
             return;
@@ -191,7 +191,7 @@ public class UserPresenceServiceImpl implements UserPresenceService {
      * 更新用户最后活动时间
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void updateUserActivity(String userId, Long heartbeatTime) {
         if(StringUtils.isBlank(userId)){
             return;
@@ -296,7 +296,7 @@ public class UserPresenceServiceImpl implements UserPresenceService {
      * 设置用户离开状态
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void setUserAway(String userId, boolean isAway) {
         try {
             UserStatus newStatus = isAway ? UserStatus.AWAY : UserStatus.IDLE;
@@ -313,7 +313,7 @@ public class UserPresenceServiceImpl implements UserPresenceService {
      * 设置用户忙碌状态
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void setUserBusy(String userId, boolean isBusy, String reason) {
         try {
             UserStatus newStatus = isBusy ? UserStatus.BUSY : UserStatus.IDLE;
@@ -331,7 +331,7 @@ public class UserPresenceServiceImpl implements UserPresenceService {
      * 批量更新用户状态
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void batchUpdateUserStatus(List<String> userIds, UserStatus status) {
         try {
             for (String userId : userIds) {

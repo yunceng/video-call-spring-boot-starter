@@ -12,6 +12,9 @@ public interface UserStatusListener {
 
     /**
      * 用户状态变化
+     * @param userId
+     * @param oldStatus
+     * @param newStatus
      */
     default void onUserStatusChanged(String userId, UserStatus oldStatus, UserStatus newStatus){
         // 默认实现，可以在此处发送状态变化通知
@@ -19,6 +22,8 @@ public interface UserStatusListener {
 
     /**
      * 用户上线
+     * @param userId
+     * @param sessionId
      */
     default void onUserOnline(String userId, String sessionId) {
         // 可以在此处发送上线通知
@@ -26,6 +31,8 @@ public interface UserStatusListener {
 
     /**
      * 用户下线
+     * @param userId
+     * @param sessionId
      */
     default void onUserOffline(String userId, String sessionId) {
         // 可以在此处清理用户资源

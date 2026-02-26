@@ -13,6 +13,7 @@ public interface CallEventListener {
 
     /**
      * 呼叫开始前
+     * @param request
      */
     default void beforeCallInitiated(CallRequest request) {
         // 可以在此处验证呼叫权限
@@ -20,6 +21,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫发起后
+     * @param callId
+     * @param request
      */
     default void afterCallInitiated(String callId, CallRequest request) {
         // 可以在此处记录日志或发送通知
@@ -27,6 +30,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫被接听后
+     * @param callId
+     * @param response
      */
     default void onCallAnswered(String callId, CallResponse response) {
         // 可以在此处更新用户状态
@@ -34,6 +39,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫发起者发送Offer SDP
+     * @param callId
+     * @param response
      */
     default void onOfferSdp(String callId, CallResponse response){
 
@@ -41,6 +48,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫被接听者发送Answer SDP
+     * @param callId
+     * @param response
      */
     default void onAnswerSdp(String callId, CallResponse response){
 
@@ -48,6 +57,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫被拒绝后
+     * @param callId
+     * @param reason
      */
     default void onCallRejected(String callId, String reason) {
         // 可以在此处处理拒绝逻辑
@@ -55,6 +66,8 @@ public interface CallEventListener {
 
     /**
      * 呼叫结束时
+     * @param callId
+     * @param reason
      */
     default void onCallEnded(String callId, String reason) {
         // 可以在此处清理资源
@@ -62,6 +75,8 @@ public interface CallEventListener {
 
     /**
      * 通话时长更新
+     * @param callId
+     * @param durationSeconds
      */
     default void onCallDurationUpdated(String callId, int durationSeconds) {
         // 可以在此处更新计费信息
@@ -69,6 +84,8 @@ public interface CallEventListener {
 
     /**
      * 通话取消
+     * @param callId
+     * @param reason
      */
     default void onCallCancel(String callId, String reason){}
 }
